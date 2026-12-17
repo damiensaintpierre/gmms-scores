@@ -14,7 +14,6 @@ header{flex:none;background:var(--ch);color:#fff;border-bottom:4px solid var(--r
 .hw{display:flex;gap:14px;align-items:center;padding:12px 20px}
 .logo{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;display:block}
 .mark{font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--silver)}
-.draft{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;letter-spacing:.1em;vertical-align:middle}
 h1{margin:3px 0 2px;font-size:26px;line-height:1.15;letter-spacing:-.01em}
 .sub{margin:0;color:var(--silver);font-size:14px}
 main{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper);padding:0 20px}
@@ -90,7 +89,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .log{padding:4px 10px 8px}
 .foot{font-size:12.5px;color:var(--muted);padding:12px 14px;border-top:1px solid var(--line)}
 @media(max-width:620px){
- .hw{padding:8px 12px;gap:10px}.logo{width:44px;height:44px}.mark{font-size:10px}h1{font-size:17px;margin:1px 0 0}.sub{display:none}.draft{font-size:10px;margin-left:6px;padding:1px 6px}
+ .hw{padding:8px 12px;gap:10px}.logo{width:44px;height:44px}.mark{font-size:10px}h1{font-size:17px;margin:1px 0 0}.sub{display:none}
  main{padding:0 10px}.bar{margin:8px 0 6px}.tabs{width:100%;gap:2px;padding:3px}.tab{flex:1;min-width:0;padding:8px 2px;font-size:13px;min-height:38px}.f{display:none}.s{display:inline}
  .stamp{font-size:11.5px;margin-bottom:6px}.stamp .x{display:none}
  .chip{min-height:32px;padding:5px 10px;font-size:12.5px}.bar2{margin-bottom:6px}
@@ -160,7 +159,7 @@ function normalize(raw){
   (t.aliases||[]).forEach(function(a){if(!BYNAME[String(a).toLowerCase()])BYNAME[String(a).toLowerCase()]=id});return TEAMS[id]}
  list.forEach(function(t){addTeam(t,false)});
  function ref(x){ // string id/name or {id,name,score}
-  if(x===""||x===null)return (TEAMS["(tba)"]||addTeam({id:"(tba)",name:"Opponent TBA"},true)).id;
+  if(x===undefined||x===null||(typeof x==="string"&&!x.trim()))return (TEAMS["(tba)"]||addTeam({id:"(tba)",name:"Opponent TBA"},true)).id;  // missing/empty team = TBA
   if(x&&typeof x==="object"){var id=pick(x,"id","team_id");if(id!==null&&TEAMS[String(id)])return String(id);
    var n=pick(x,"name","team");if(n&&BYNAME[String(n).toLowerCase()])return BYNAME[String(n).toLowerCase()];
    return addTeam(x,true).id}
@@ -169,11 +168,11 @@ function normalize(raw){
  var games=[];
  (raw.games||[]).forEach(function(r,i){
   var tp=r.teams,ra,rb,sa=null,sb=null;
-  if("team_a" in r){ra=r.team_a;rb=r.team_b;sa=num(r.score_a);sb=num(r.score_b)}  // Monty's export shape
+  if("team_a" in r||"team_b" in r){ra=r.team_a;rb=r.team_b;sa=num(r.score_a);sb=num(r.score_b)}  // Monty's export shape
   else if(Array.isArray(tp)&&tp.length>=2){ra=tp[0];rb=tp[1];if(typeof ra==="object")sa=num(pick(ra,"score","points"));if(typeof rb==="object")sb=num(pick(rb,"score","points"))}
   else{ra=pick(r,"home","team_a","team1","team");rb=pick(r,"away","opponent","team_b","team2");
    sa=num(pick(r,"home_score","score_a","score1","team_score"));sb=num(pick(r,"away_score","score_b","score2","opponent_score"))}
-  if(ra===null||rb===null)return;
+  if(ra===null)ra="";if(rb===null)rb="";  // missing team shows as Opponent TBA
   if(Array.isArray(r.scores)&&r.scores.length>=2){sa=num(r.scores[0]);sb=num(r.scores[1])}
   var a=ref(ra),b=ref(rb),win=null,w=pick(r,"winner","winner_id"),margin=num(pick(r,"margin")),tie=/^tie$/i.test(String(w));if(tie)w=null;
   if(w!==null){var ws=typeof w==="object"?String(pick(w,"id","name")):String(w);
@@ -311,7 +310,7 @@ var CH='<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden
 
 /* ---- Controls + render ---- */
 function teamOptions(){var ids=Object.keys(TEAMS),by=function(a,b){return TEAMS[a].name<TEAMS[b].name?-1:1};
- var ins=ids.filter(function(i){return TEAMS[i].in_scope}).sort(by),out=ids.filter(function(i){return !TEAMS[i].in_scope&&GAMES.some(function(m){return m.a===i||m.b===i})}).sort(by);
+ var ins=ids.filter(function(i){return TEAMS[i].in_scope}).sort(by),out=ids.filter(function(i){return i!=="(tba)"&&!TEAMS[i].in_scope&&GAMES.some(function(m){return m.a===i||m.b===i})}).sort(by);
  function o(i){return '<option value="'+esc(i)+'"'+(S.team===i?" selected":"")+">"+esc(TEAMS[i].name)+"</option>"}
  return '<select class="sel" id="tsel" aria-label="Filter by team"><option value="">All teams</option><optgroup label="Area teams">'+ins.map(o).join("")+"</optgroup>"+(out.length?'<optgroup label="Out of area">'+out.map(o).join("")+"</optgroup>":"")+"</select>"}
 function render(){

@@ -1,13 +1,13 @@
 # gmms-scores
 
-Area middle school basketball scores, standings and schedules for the Lafourche, Terrebonne and St. Mary parishes, branded Golden Meadow Lions. Scores are unofficial.
+Tri-Parish Middle School Basketball: scores, standings and schedules for middle school teams in Lafourche, Terrebonne and St. Mary parishes. Scores are unofficial.
 
 Live: https://damiensaintpierre.github.io/gmms-scores/ (served by GitHub Pages from `main`, root).
 
 ## Files
 - `index.html`: the viewer. It fetches `scores.json` from this folder on every load (`?v=<time>` cache-buster).
 - `scores.json`: public scores data, slimmed to only the fields the viewer reads. Internal notes and sources are not published.
-- `logo-176.png`: Golden Meadow Lions Basketball logo.
+- `logo-176.png`: Tri-Parish Middle School Basketball logo.
 - `.nojekyll`: serve files as-is.
 
 ## Updating scores

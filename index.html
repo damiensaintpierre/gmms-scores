@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Area Middle School Basketball | Golden Meadow Lions</title>
+<meta name="robots" content="noindex,nofollow"><title>Tri-Parish Middle School Basketball — Scores &amp; Standings</title>
 <style>
 :root{--ch:#2E3235;--ch2:#3F4447;--red:#C8102E;--silver:#A7A9AC;--paper:#F1F2F3;--ink:#2E3235;--muted:#5A6064;--line:#C9CBCD;--hover:#E4E5E6;--void:#E6E7E8;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -12,7 +12,7 @@ a:hover{text-decoration:underline}
 header{flex:none;background:var(--ch);color:#fff;border-bottom:4px solid var(--red)}
 .hw,main{max-width:1100px;margin:0 auto;width:100%}
 .hw{display:flex;gap:14px;align-items:center;padding:12px 20px}
-.logo{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;display:block}
+.logo{flex:none;width:64px;height:64px;border-radius:50%;background:transparent;padding:0;display:block}
 .mark{font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--silver)}
 h1{margin:3px 0 2px;font-size:26px;line-height:1.15;letter-spacing:-.01em}
 .sub{margin:0;color:var(--silver);font-size:14px}
@@ -48,7 +48,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .sched-box{display:none;background:var(--paper);border-top:1px solid var(--line);padding:6px 14px 12px}
 .team[data-open=true] .sched-box{display:block}
 .tplink{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--red)}
-.row{display:grid;grid-template-columns:92px 1fr 130px 110px;gap:0 8px;align-items:center;padding:8px;font-size:14px;border-radius:6px}
+.row{display:grid;grid-template-columns:92px 1fr 130px 145px;gap:0 8px;align-items:center;padding:8px;font-size:14px;border-radius:6px}
 .sched .row:nth-child(odd),.log .row:nth-child(even){background:#fff}
 .row.hd{background:none!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:4px}
 .row .n{text-align:right}
@@ -58,6 +58,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .res.W{color:var(--red)}.res.L{color:var(--muted)}.res.x{color:var(--muted);font-weight:600}.res.u{color:var(--ink);font-weight:700}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
 .tag.T{color:var(--red)}
+.tag .tr2{display:block;font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--muted);margin-top:1px}
 .unc{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--silver);border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);vertical-align:1px;white-space:nowrap}
 .row.void{background:var(--void)!important}
 .row.void .d,.row.void .o,.row.void .res{color:var(--muted)!important;font-weight:600;text-decoration:line-through;text-decoration-color:var(--silver)}
@@ -113,8 +114,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 }
 </style></head><body>
 <div class="sample" id="sample" hidden>Sample data &mdash; fake teams and scores</div>
-<header><div class="hw"><img class="logo" id="logo" alt="Golden Meadow Lions Basketball" width="64" height="64">
-<div><div class="mark">GOLDEN MEADOW LIONS</div><h1>Area Middle School Basketball</h1>
+<header><div class="hw"><img class="logo" id="logo" alt="Tri-Parish Middle School Basketball" width="64" height="64">
+<div><div class="mark">LAFOURCHE · TERREBONNE · ST. MARY</div><h1>Tri-Parish Middle School Basketball</h1>
 <!-- OPTION -->
 <p class="sub">Scores, standings and schedules &middot; Lafourche, Terrebonne &amp; St. Mary parishes<span id="season"></span></p></div></div></header>
 <main>
@@ -131,7 +132,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
  <p class="stamp" id="stamp"></p>
  <div class="scroller" id="sc" tabindex="0"></div>
 </main>
-<!-- OPTION: stamp line "scores logged by Golden Meadow" and the standings footnote are new copy (set in the script below) -->
+<!-- OPTION: stamp line and the standings footnote are new copy (set in the script below) -->
 <script>
 (function(){
 "use strict";
@@ -139,7 +140,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 var DATA_URL=/*DATA_URL*/"";                                   // public URL of scores.json (CORS-enabled). ?data= overrides.
 var INLINE=/*INLINE_DATA*/null;                                // scores.json inlined by build-embed.py
 var LOCAL=/*LOCAL_URLS*/["scores.json?v="+Date.now()]   // GitHub Pages: always fetch fresh scores.json from this folder;
-var LOGO=/*LOGO_SRC*/"logo-176.png";
+var LOGO=/*LOGO_SRC*/"logo-176.png?v=triparish";
 var BUILD_STAMP=/*BUILD_STAMP*/"";
 
 /* ---- Adapter: the ONLY place that knows Monty's field names. Remap here. ---- */
@@ -255,7 +256,7 @@ function resText(m,me){var op=me==="a"?"b":"a";
  return["u",timeLbl(m)]}
 function orow(m,id,showG){var me=m.a===id?"a":"b",op=me==="a"?"b":"a",t=TEAMS[m[op]],r=resText(m,me),o=rec(t.id,m.g);
  var orec=t.in_scope&&(o.w||o.l)?'<span class="orec"> ('+o.w+"-"+o.l+")</span>":"";
- var tag=m.event?'<span class="tag T" title="'+esc(m.event+(m.round?" · "+m.round:""))+'">'+esc(cap(m.round||m.event))+"</span>":'<span class="tag"></span>';
+ var tag=m.event?'<span class="tag T" title="'+esc(m.event+(m.round?" · "+m.round:""))+'">'+esc(m.event)+(m.round?'<span class="tr2">'+esc(cap(m.round))+"</span>":"")+"</span>":'<span class="tag"></span>';
  return '<div class="row'+(m.void?" void":"")+'"><span class="d">'+fd(m.date)+'</span><span class="o">'+(showG?'<span class="gp">'+m.g+"</span>":"")+(m.hs===op?"at ":"")+tlink(t.id)+orec+(m.played&&m.low?UNC:"")+'</span><span class="res '+r[0]+'">'+r[1]+"</span>"+tag+"</div>"}
 var ROWHD='<div class="row hd"><span>Date</span><span>Opponent</span><span class="n">Result</span><span class="n">Event</span></div>';
 
@@ -349,7 +350,7 @@ function ok(raw,isSample){try{D=normalize(raw)}catch(e){fail(e);return}
  FROM_SAMPLE=isSample||!!(D.meta&&D.meta.sample);$("#sample").hidden=!FROM_SAMPLE;
  var m=D.meta||{},upd=pick(m,"updated","generated","generated_at","exported_at","last_updated")||BUILD_STAMP;
  $("#season").textContent=m.season&&m.season!=="SAMPLE"?" · "+m.season+" season":"";
- $("#stamp").innerHTML=(upd?"Last updated <b>"+esc(upd)+"</b> &middot; ":"")+"Unofficial<span class=\"x\"> &middot; scores logged by Golden Meadow</span>";
+ $("#stamp").innerHTML=(upd?"Last updated <b>"+esc(upd)+"</b> &middot; ":"")+"Unofficial<span class=\"x\"> &middot; Tri-Parish Middle School Basketball</span>";
  render()}
 function fail(e){$("#sc").innerHTML='<p class="empty">Scores are not available right now.</p>';if(window.console)console.warn(e)}
 $("#logo").src=LOGO;
